@@ -6,6 +6,7 @@ It provides the following functionalities:
 - search using a keyword
 - filtering
 - grouping results in categories and giving the count of each category for the text searched
+- highlighting the searched terms in the results
 - caching queries
 - flushing the cache
 - paging
@@ -26,6 +27,10 @@ The following functionalities are depending on the configuration of the Elastic 
 * subCategory: sub category used for filtering. In the current version of this application, you can select only one subcategory.
 * offset: get results starting from the given document number ( first document is 0 ).
 * pageSize: number of documents returned by one API call.
+
+## About the elastic search database that you need to create
+
+For each field that you create, create a field with the same value and which name has the suffix -NGRAM. For example, if you are 
 
 ## Output format:
 The format of the output follows the format of an elastic search query output, but shows only the information that is useful for a front end application to display the results.
@@ -51,7 +56,7 @@ Example:
             `"offset":"",`
             `"pageSize":""`
         `},`
-        `"columnParameters":["question","answer"],`
+        `"columnParameters":["question","answer"],` --- Fields in the database ( where we are looking for the term entered by the user )
         `"aggregations":["category"],`
         `"subAggregations":["subCategory"]`
     `},`
@@ -76,9 +81,9 @@ Meaning of the parameters :
             `"offset":"",`
             `"pageSize":""`
         `},`
-        `"columnParameters":["question","answer"],` 
-        `"aggregations":["category"],`
-        `"subAggregations":["subCategory"]`
+        `"columnParameters":["question","answer"],` -- List of fields that will be returned in the results
+        `"aggregations":["category"],`   ---- List of categories
+        `"subAggregations":["subCategory"]` --- List of subcategories
     `},`
 
 ## config/config_development.json
