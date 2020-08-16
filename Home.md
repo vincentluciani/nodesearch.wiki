@@ -6,6 +6,8 @@ It provides the following functionalities:
 - search using a keyword
 - filtering
 - grouping results in categories and giving the count of each category for the text searched
+- caching queries
+- flushing the cache
 
 # API specification:
 
