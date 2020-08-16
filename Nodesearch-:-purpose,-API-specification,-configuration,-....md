@@ -10,6 +10,11 @@ It provides the following functionalities:
 - flushing the cache
 - paging
 
+The following functionalities are depending on the configuration of the Elastic search database ( not in scope of the API part ):
+- indexation of content
+- synonyms
+- stemming
+
 # API specification:
 
 ## Root path:
