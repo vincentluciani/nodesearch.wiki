@@ -25,8 +25,8 @@ The following functionalities are depending on the configuration of the Elastic 
 * term: term or phrase you are looking for.
 * category (the name of this parameter can be changed in the configuration, see allowedQueryParameters) : category used for filtering. In the current version of this application, you can use only one category.
 * subCategory (the name of this parameter can be changed in the configuration, see allowedQueryParameters): sub category used for filtering. In the current version of this application, you can select only one subcategory.
-* offset: get results starting from the given document number ( first document is 0 ).
-* pageSize: number of documents returned by one API call.
+* offset (default is 0): get results starting from the given document number ( first document is 0 ). 
+* pageSize (default is 6): number of documents returned by one API call.
 
 ## About the elastic search database that you need to create
 
