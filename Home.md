@@ -9,6 +9,9 @@ It provides the following functionalities:
 
 # API specification:
 
+## Root path:
+**/**_elasticsearchindexname_**/**_elasticsearchcollectionname_**/search/**
+
 ## Parameters: 
 * term: term or phrase you are looking for
 * category: category used for filtering. You can use only one category
@@ -16,4 +19,58 @@ It provides the following functionalities:
 
 # Configuration:
 
+## config/config_common.json
+Configurations common to all environments ( dev + production )
+
+Example:
+
+{
+    "source":"json",
+    "port":"8000",
+    "proximity":"10",
+    "queryBuildingParameters":
+    {
+        "allowedQueryParameters":["category","subCategory"],
+        "pagingParameters":{
+            "offset":"",
+            "pageSize":""
+        },
+        "columnParameters":["question","answer"],
+        "aggregations":["category"],
+        "subAggregations":["subCategory"]
+    },
+    "cacheConfiguration":
+    {
+        "stdTTL":0,
+        "checkperiod":0,
+        "useClones":true,
+        "deleteOnExpire":true,
+        "enableLegacyCallbacks":false,
+        "maxKeys":-1
+    }
+}
+## config/config_development.json
+Configurations related to development only
+
+Example:
+{
+  "elastic":{
+    "host": "localhost",
+    "port":"9200"
+  },
+  "sslOptions":{
+    "key": "C:\\mykeydirectory\\me.com.key",
+    "ca":"",
+    "cert": "C:\\mykeydirectory\\me.com.crt"
+  }
+
+}
+
+## config/config_production.json
+Configurations related to production only. This file has the same parameters as config_development.json but the values of course are specific to production ( for example the path of the certificate and private keys ).
+
+
+# Log files:
+
+Log files are located in the log directory
 
