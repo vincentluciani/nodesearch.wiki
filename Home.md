@@ -10,8 +10,8 @@ It provides the following functionalities:
 # API specification:
 
 ## Parameters: 
-term: term or phrase you are looking for
-category: category used for filtering. You can use only one category
+* term: term or phrase you are looking for
+* category: category used for filtering. You can use only one category
 
 
 # Configuration:
