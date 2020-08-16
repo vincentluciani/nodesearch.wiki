@@ -23,8 +23,8 @@ The following functionalities are depending on the configuration of the Elastic 
 
 ## Parameters: 
 * term: term or phrase you are looking for.
-* category: category used for filtering. In the current version of this application, you can use only one category.
-* subCategory: sub category used for filtering. In the current version of this application, you can select only one subcategory.
+* category (the name of this parameter can be changed in the configuration, see allowedQueryParameters) : category used for filtering. In the current version of this application, you can use only one category.
+* subCategory (the name of this parameter can be changed in the configuration, see allowedQueryParameters): sub category used for filtering. In the current version of this application, you can select only one subcategory.
 * offset: get results starting from the given document number ( first document is 0 ).
 * pageSize: number of documents returned by one API call.
 
@@ -56,7 +56,7 @@ Example:
             `"offset":"",`
             `"pageSize":""`
         `},`
-        `"columnParameters":["question","answer"],` --- Fields in the database ( where we are looking for the term entered by the user )
+        `"columnParameters":["question","answer"],`
         `"aggregations":["category"],`
         `"subAggregations":["subCategory"]`
     `},`
@@ -76,14 +76,14 @@ Meaning of the parameters :
     `"proximity":"10",`
     `"queryBuildingParameters":`
     `{`
-        `"allowedQueryParameters":["category","subCategory"],` 
+        `"allowedQueryParameters":["category","subCategory"],` --- Fields in the collection that we are using for filtering
         `"pagingParameters":{`
             `"offset":"",`
             `"pageSize":""`
         `},`
-        `"columnParameters":["question","answer"],` -- List of fields that will be returned in the results
-        `"aggregations":["category"],`   ---- List of categories
-        `"subAggregations":["subCategory"]` --- List of subcategories
+        `"columnParameters":["question","answer"],` --- Fields in the collection where we are looking for the term entered by the user, and also fields we are displaying
+        `"aggregations":["category"],`   ---- List of categories used for aggregations ( currently only one supported )
+        `"subAggregations":["subCategory"]` --- List of subcategories used for aggregations ( currently only one supported )
     `},`
 
 ## config/config_development.json
