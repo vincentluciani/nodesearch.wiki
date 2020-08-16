@@ -5,6 +5,7 @@ Nodesearch is a node.js application interfacing with Elasticsearch. It provides 
 It provides the following functionalities:
 - search using a keyword
 - filtering
+- in case of more than one keyword entered, priority given to entries where the keywords are the nearest from each other ( proximity is configurable ).
 - grouping results in categories and giving the count of each category for the text searched
 - highlighting the searched terms in the results
 - caching queries
@@ -38,6 +39,13 @@ The format of the output follows the format of an elastic search query output, b
 Example of output:
 `{"items":[{"id":"https___www_vincent_luciani_com_sitemap_xml_48","category":"SQL","subCategory":"User Administration","question":"Create a user on the same server as you","answer":"CREATE USER 'userlogin'@'localhost' IDENTIFIED BY 'helloThisIsMyPassword!'","highlight":{"question":["<em>Create</em> a <em>user</em> on the same server as you"],"answer":["CREATE <em>USER</em> 'userlogin'@'localhost' IDENTIFIED BY 'helloThisIsMyPassword!'"]}}],"details":{"totalHits":11,"aggregations":{"category":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"SQL","doc_count":9,"subCategory":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"User Administration","doc_count":5},{"key":"Indexes, Keys","doc_count":3},{"key":"Create and Modify Tables","doc_count":1}]}},{"key":"PHP","doc_count":2,"subCategory":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"Deal with files","doc_count":1},{"key":"Error handling","doc_count":1}]}}]}}}}`
 
+## Prerequisites
+* Elasticsearch database installed, up and running.
+* Data indexed
+* Application configured as defined in this wiki
+* valid certificate and private key for the domain you are going to use. 
+* you have configured an Apache or a Nginx server so that a URL is pointing to the IP of the server on which this application is installed, and to the port indicated in the application configuration ( see explanations below ).
+
 # Configuration:
 
 ## config/config_common.json
@@ -47,8 +55,8 @@ Example:
 
 `{`
     `"source":"json",`
-    `"port":"8000",`
-    `"proximity":"10",`
+    `"port":"8000",` --- port on which the application is listening
+    `"proximity":"10",` --- if proximity is 10, then if two terms are 10 characters or less away from each other in a document, this document's ranking is boosted
     `"queryBuildingParameters":`
     `{`
         `"allowedQueryParameters":["category","subCategory"],`
@@ -109,5 +117,8 @@ Configurations related to production only. This file has the same parameters as 
 
 # Log files:
 
-Log files are located in the log directory
+Log files are located in the log directory. In the case the environment is "production", the log level is "error". In the case the environment is "development", the log level is "debug".
+Debug messages are in log/debug.log and error messages are in exceptions.log.
+
+
 
