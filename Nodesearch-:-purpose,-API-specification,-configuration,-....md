@@ -1,6 +1,6 @@
 # Purpose:
 
-Nodesearch is a node.js application interfacing with Elasticsearch. It provides only the API part of the application - not the front-end ( CSS/Javascript )
+Nodesearch is a node.js application interfacing with Elasticsearch. It provides only the API part of the application - neither the front-end ( CSS/Javascript ) nor the database part ( Elastic Search ).
 
 It provides the following functionalities:
 - search using a keyword
@@ -16,10 +16,11 @@ It provides the following functionalities:
 **/**_elasticsearchindexname_**/**_elasticsearchcollectionname_**/search/**
 
 ## Parameters: 
-* term: term or phrase you are looking for
-* category: category used for filtering. You can use only one category
-* offset:
-* pageSize:
+* term: term or phrase you are looking for.
+* category: category used for filtering. In the current version of this application, you can use only one category.
+* subCategory: sub category used for filtering. In the current version of this application, you can select only one subcategory.
+* offset: get results starting from the given document number ( first document is 0 ).
+* pageSize: number of documents returned by one API call.
 
 # Configuration:
 
@@ -53,6 +54,22 @@ Example:
         `"maxKeys":-1`
     `}`
 `}`
+
+Meaning of the parameters : 
+
+    `"proximity":"10",`
+    `"queryBuildingParameters":`
+    `{`
+        `"allowedQueryParameters":["category","subCategory"],` 
+        `"pagingParameters":{`
+            `"offset":"",`
+            `"pageSize":""`
+        `},`
+        `"columnParameters":["question","answer"],`
+        `"aggregations":["category"],`
+        `"subAggregations":["subCategory"]`
+    `},`
+
 ## config/config_development.json
 Configurations related to development only
 
