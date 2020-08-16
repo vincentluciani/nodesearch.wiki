@@ -22,6 +22,12 @@ It provides the following functionalities:
 * offset: get results starting from the given document number ( first document is 0 ).
 * pageSize: number of documents returned by one API call.
 
+## Output format:
+The format of the output follows the format of an elastic search query output, but shows only the information that is useful for a front end application to display the results.
+
+Example of output:
+`{"items":[{"id":"https___www_vincent_luciani_com_sitemap_xml_48","category":"SQL","subCategory":"User Administration","question":"Create a user on the same server as you","answer":"CREATE USER 'userlogin'@'localhost' IDENTIFIED BY 'helloThisIsMyPassword!'","highlight":{"question":["<em>Create</em> a <em>user</em> on the same server as you"],"answer":["CREATE <em>USER</em> 'userlogin'@'localhost' IDENTIFIED BY 'helloThisIsMyPassword!'"]}}],"details":{"totalHits":11,"aggregations":{"category":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"SQL","doc_count":9,"subCategory":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"User Administration","doc_count":5},{"key":"Indexes, Keys","doc_count":3},{"key":"Create and Modify Tables","doc_count":1}]}},{"key":"PHP","doc_count":2,"subCategory":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"Deal with files","doc_count":1},{"key":"Error handling","doc_count":1}]}}]}}}}`
+
 # Configuration:
 
 ## config/config_common.json
@@ -65,7 +71,7 @@ Meaning of the parameters :
             `"offset":"",`
             `"pageSize":""`
         `},`
-        `"columnParameters":["question","answer"],`
+        `"columnParameters":["question","answer"],` 
         `"aggregations":["category"],`
         `"subAggregations":["subCategory"]`
     `},`
