@@ -8,6 +8,7 @@ It provides the following functionalities:
 - grouping results in categories and giving the count of each category for the text searched
 - caching queries
 - flushing the cache
+- paging
 
 # API specification:
 
@@ -17,7 +18,8 @@ It provides the following functionalities:
 ## Parameters: 
 * term: term or phrase you are looking for
 * category: category used for filtering. You can use only one category
-
+* offset:
+* pageSize:
 
 # Configuration:
 
