@@ -1,6 +1,6 @@
 # Purpose:
 
-Nodesearch is a node.js application interfacing with Elasticsearch.
+Nodesearch is a node.js application interfacing with Elasticsearch. It provides only the API part of the application - not the front-end ( CSS/Javascript )
 
 It provides the following functionalities:
 - search using a keyword
